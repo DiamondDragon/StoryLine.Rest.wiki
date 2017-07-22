@@ -36,7 +36,12 @@ Methods adds query string parameter to collection of parameters used to construc
 
 ## Header()
 This method allows to add header to request. If method is called multiple times multiple headers are added to request.
+
 **NOTE:** `Content-Length` header is not supported.
 
-
+## Body()
+This method allows to specify content sent to with request (e.g POST, PUT) methods. Content is defined as array of bytes. In order support frequent use cases the following extension methods are supported:
+* `JsonBody()` defines content as `string` which contains JSON data.
+* `JsonObjectBody()` allows to define request as .NET object which is serialized to JSON. Default serialization settings are controlled by the following configuration [property](https://github.com/DiamondDragon/StoryLine.Rest/blob/master/StoryLine.Rest/Config.cs#L80). 
+* `TextBody()` defines body as string provided to this method.
 
