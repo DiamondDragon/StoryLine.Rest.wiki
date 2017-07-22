@@ -11,10 +11,11 @@ In order to register endpoint the following lines needs to be added:
 This registration must happen once for test execution session. The following restrictions must be taken into consideration:
 * Service names must be unique.
 * Base address must be valid absolute path. 
+
 Once service registered it can be used by **HttpRequest** action as follows:
-    .Performs<HttpRequest>(x => x
-        .Method("POST")
-        .Service("CRM")
-        .Url("/aaaaa"))
+
+    .Performs<HttpRequest>(x => x.Service("CRM"))
+
+*NOTE:* If tests register **only one** service base address there is no need to refer to this endpoint in each test case. **StoryLine.Rest** will use registered endpoint by default. Of more then one endpoint is registered and service name is not provided then configuration exception will be thrown.
 
 
