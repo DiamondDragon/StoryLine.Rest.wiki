@@ -21,5 +21,22 @@ Method specifies relative or absolute url of request. Url may also include query
 
 **NOTE**: Methods **Path()** and **QueryParam()** can't be used if **Url()** method is used. Configuration exception is thrown if this rule is violated.
 
+## Path()
+Method specifies path part of request. The following values are valid input parameters:
+
+    /page1/page2
+    /v1/users
+
+**NOTE**: Methods **Path()** and **QueryParam()** can't be used if **Url()** method is used. Configuration exception is thrown if this rule is violated.
+
+## QueryParameter()
+Methods adds query string parameter to collection of parameters used to construct request url. If this method is called multiple times all provided values are added to query string. Provided parameters included using `UrlEncode()` method.
+
+**NOTE**: Methods **Path()** and **QueryParam()** can't be used if **Url()** method is used. Configuration exception is thrown if this rule is violated.
+
+## Header()
+This method allows to add header to request. If method is called multiple times multiple headers are added to request.
+**NOTE:** `Content-Length` header is not supported.
+
 
 
