@@ -1,4 +1,4 @@
-**StoryLine.Rest** library at the moment includes only **HttpRequest** action with provide fluent syntax simplifying HTTP request definition. **HttpRequest** action provide the following major configuration options:
+**StoryLine.Rest** library at the moment includes only **HttpRequest** action which provide fluent syntax simplifying HTTP request definition. **HttpRequest** action provide the following major configuration options:
 * **Service()** refers to service base address registered in test configuration.
 * **Method()** specifies HTTP methods used by request.
 * **Url()** specifies relative (or absolute) address. This string should also include query string.
