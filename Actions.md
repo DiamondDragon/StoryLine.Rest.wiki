@@ -3,7 +3,7 @@
 * **Method()** specifies HTTP methods used by request.
 * **Url()** specifies relative (or absolute) address. This string should also include query string.
 * **Path()** specifies part of url used to by request.
-* **QueryParameter()** specifies query parameter appended to value defined by **Path()** method.
+* **QueryParam()** specifies query parameter appended to value defined by **Path()** method.
 * **Header()** addess HTTP request header to collection of request headers.
 * **Body()** defines content sent with request.
 
@@ -29,7 +29,7 @@ Method specifies path part of request. The following values are valid input para
 
 **NOTE**: Methods **Path()** and **QueryParam()** can't be used if **Url()** method is used. Configuration exception is thrown if this rule is violated.
 
-## QueryParameter()
+## QueryParam()
 Methods adds query string parameter to collection of parameters used to construct request url. If this method is called multiple times all provided values are added to query string. Provided parameters included using `UrlEncode()` method.
 
 **NOTE**: Methods **Path()** and **QueryParam()** can't be used if **Url()** method is used. Configuration exception is thrown if this rule is violated.
