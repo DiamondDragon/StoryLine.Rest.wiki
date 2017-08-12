@@ -2,8 +2,7 @@
 * **Service()** refers to service base address registered in test configuration.
 * **Method()** specifies HTTP methods used by request.
 * **Url()** specifies relative (or absolute) address. This string should also include query string.
-* **Path()** specifies part of url used to by request.
-* **QueryParam()** specifies query parameter appended to value defined by **Path()** method.
+* **QueryParam()** specifies query parameter appended to add to url.
 * **Header()** addess HTTP request header to collection of request headers.
 * **Body()** defines content sent with request.
 
@@ -19,20 +18,12 @@ Method specifies relative or absolute url of request. Url may also include query
     http://mysite.com/page1?query=a
     /page1?query=a
 
-**NOTE**: Methods **Path()** and **QueryParam()** can't be used if **Url()** method is used. Configuration exception is thrown if this rule is violated.
-
-## Path()
-Method specifies path part of request. The following values are valid input parameters:
-
-    /page1/page2
-    /v1/users
-
-**NOTE**: Methods **Path()** and **QueryParam()** can't be used if **Url()** method is used. Configuration exception is thrown if this rule is violated.
+**NOTE**: If **QueryParam()** is used parameters are added to value of **Url()**.
 
 ## QueryParam()
 Methods adds query string parameter to collection of parameters used to construct request url. If this method is called multiple times all provided values are added to query string. Provided parameters included using `UrlEncode()` method.
 
-**NOTE**: Methods **Path()** and **QueryParam()** can't be used if **Url()** method is used. Configuration exception is thrown if this rule is violated.
+**NOTE**: If **QueryParam()** is used parameters are added to value of **Url()**.
 
 ## Header()
 This method allows to add header to request. If method is called multiple times multiple headers are added to request.
