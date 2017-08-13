@@ -35,4 +35,4 @@ This method allows to specify content sent to with request (e.g POST, PUT) metho
 * `JsonBody()` defines content as `string` which contains JSON data.
 * `JsonObjectBody()` allows to define request as .NET object which is serialized to JSON. Default serialization settings are controlled by the following configuration [property](https://github.com/DiamondDragon/StoryLine.Rest/blob/master/StoryLine.Rest/Config.cs#L80). 
 * `TextBody()` defines body as string provided to this method.
-
+* `FormUrlEncodedBody()` allows to define body as key-value collection which is formatted as **x-www-form-urlencoded** content type.
