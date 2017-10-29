@@ -25,3 +25,28 @@ Some expectations may use embedded resources as expected results. In order to su
     StoryLine.Rest.Config.SetAssemblies(typeof(Config).GetTypeInfo().Assembly);
 
 It's possible to specify more than one assembly. Usually it's not practical to store resources in assembly other than assembly containing tests.
+
+## Test execution log configuration
+
+In many cases it's beneficial to know what API endpoints have good test coverage and which doesn't have any test. In order to get this information [StoryLine.Rest.Coverage](https://github.com/DiamondDragon/StoryLine.Rest.Coverage) tool can be used. One of parameters used by tool is test execution log. This log can be configured by adding lines below.
+
+    // Test initializer for XUnit test framework
+    public class Config : IDisposable
+    {
+        private readonly ResponseLogger _responseLogger = new ResponseLogger($"responses-{DateTime.Now:yyyy-MM-dd}.txt");
+
+        // This block is run before any test of project is executed
+        public Config()
+        {
+            StoryLine.Rest.Config.AddResponseLogger(_responseLogger);
+        }
+
+        // This block is executed after all tests of test project are executed
+        public void Dispose()
+        {
+            _responseLogger.Dispose();
+        }
+    }
+
+
+**NOTE:** Code above must be executed **once** before and after execution of test package. .
